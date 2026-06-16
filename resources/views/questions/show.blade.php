@@ -37,22 +37,7 @@
         <p class="text-gray-200">
             {{ $question->description }}
         </p>
-        <ul class="my-4 space-y-2">
-            @foreach ($question->comments as $comment)
-                <li class="flex items-center gap-2">
-                    <p class="text-xs bg-white/10 p-4 rounded-md">
-                        <span class="text-gray-500">{{ $comment->user->name }} | {{ $comment->created_at->diffForHumans() }} </span>
-                        <span class="text-gray-300">{{ $comment->content }}</span>
-                    </p>
-                    <div>&hearts;</div>
-                </li>
-            @endforeach
-        </ul>
-        <p class="text-gray-500">
-            <a href="#" class="rounded-md text-xs hover:underline cursor-pointer">
-                Agregar comentario
-            </a>
-        </p>
+        <livewire:comment :commentable="$question" />
     </div>
     <ul class="space-y-4">
         @foreach ($question->answers as $answer)
@@ -66,24 +51,7 @@
                         <p class="text-xs text-gray-500">
                             {{ $answer->user->name }} | {{ $answer->created_at->diffForHumans() }}
                         </p>
-
-                        <ul class="my-4 space-y-2">
-                            @foreach ($answer->comments as $comment)
-                                <li class="flex items-center gap-2">
-                                    <p class="text-xs bg-white/10 p-4 rounded-md">
-                                        <span class="text-gray-500">{{ $comment->user->name }} | {{ $comment->created_at->diffForHumans() }} </span>
-                                        <span class="text-gray-300">{{ $comment->content }}</span>
-                                    </p>
-                                    <div>&hearts;</div>
-                                </li>
-                            @endforeach
-                        </ul>
-                        <p class="text-gray-500">
-                            <a href="#" class="rounded-md text-xs hover:underline cursor-pointer">
-                                Agregar comentario
-                            </a>
-                        </p>
-
+                        <livewire:comment :commentable="$answer" />
                     </div>
                 </div>
             </li>

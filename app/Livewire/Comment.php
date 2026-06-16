@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Livewire;
+
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\View\View;
+use Livewire\Component;
+
+class Comment extends Component
+{
+    /**
+     * @var Model $commentable
+     */
+    public Model $commentable;
+
+    /**
+     * @var bool $showForm
+     */
+    public bool $showForm = false;
+
+    /**
+     * @return void
+     */
+    public function toggle(): void
+    {
+        $this->showForm = ! $this->showForm;
+    }
+
+    /**
+     * @return Factory|\Illuminate\Contracts\View\View|View
+     */
+    public function render(): Factory|\Illuminate\Contracts\View\View|View
+    {
+        return view('livewire.comment', [
+            'comments' => $this->commentable->comments,
+        ]);
+    }
+}
