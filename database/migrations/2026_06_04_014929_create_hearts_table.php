@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('hearts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->morphs('commentable');  // Allows hearts to be associated with either questions, answers, or comments
+            $table->morphs('heartable');  // Allows hearts to be associated with either questions, answers, or comments
             $table->timestamps();
         });
     }

@@ -7,7 +7,7 @@
                     <br/>
                     <span class="text-gray-500">{{ $comment->user->name }} | {{ $comment->created_at->diffForHumans() }} </span>
                 </p>
-                <div>&hearts;</div>
+                <livewire:heart :model="$comment" />
             </li>
         @endforeach
     </ul>
