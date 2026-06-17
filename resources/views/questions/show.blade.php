@@ -14,7 +14,8 @@
                 </p>
                 <div class="flex items-center gap-2">
                     <a href="#" class="text-xs font-semibold hover:underline">Edit</a>
-                    <form action="#" onsubmit="return confirm('¿Estás seguro de eliminar esta pregunta?');">
+                    <form action="{{ route('question.destroy', $question) }}" method="POST"
+                          onsubmit="return confirm('¿Estás seguro de eliminar esta pregunta?');">
                         @csrf
                         @method('DELETE')
                         <button type="submit"
