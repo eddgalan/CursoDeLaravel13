@@ -15,6 +15,9 @@ class Question extends Model
     /** @use HasFactory<QuestionFactory> */
     use HasFactory, HasHeart;
 
+    /**
+     * @var string[]
+     */
     protected $fillable = [
         'user_id',
     ];
@@ -49,5 +52,28 @@ class Question extends Model
     public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'commentable');
+    }
+
+    /**
+     * @return void
+     */
+    protected static function booted(): void
+    {
+        static::deleting(function (Question $question) {
+            $question->hearts()->delete();
+
+            $question->comments()->get()->each(function (Comment $comment) {
+                $comment->hearts()->delete();
+                $comment->delete();
+            });
+
+            $question->answers()->get()->each(function (Answer $answer) {
+                $answer->hearts()->delete();
+                $answer->comments()->get()->each(function (Comment $comment) {
+                    $comment->hearts()->delete();
+                    $comment->delete();
+                });
+            });
+        });
     }
 }
