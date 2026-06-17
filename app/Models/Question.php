@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\HasHeart;
 use Database\Factories\QuestionFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Question extends Model
 {
     /** @use HasFactory<QuestionFactory> */
-    use HasFactory;
+    use HasFactory, HasHeart;
 
     protected $fillable = [
         'user_id',
@@ -48,25 +49,5 @@ class Question extends Model
     public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'commentable');
-    }
-
-    public function hearts(): MorphMany
-    {
-        return $this->morphMany(Heart::class, 'heartable');
-    }
-
-    public function isHearted(): bool
-    {
-        return $this->hearts()->where('user_id', 1)->exists();  // ToDo: Remove this user_id hardcode
-    }
-
-    public function heart(): void
-    {
-        $this->hearts()->create(['user_id' => 1]);      //ToDo: Remove this user_id hardcode
-    }
-
-    public function unheart(): void
-    {
-        $this->hearts()->where('user_id', 1)->delete();      //ToDo: Remove this user_id hardcode
     }
 }
