@@ -13,6 +13,14 @@ class Comment extends Model
     use HasFactory;
 
     /**
+     * @var string[]
+     */
+    protected $fillable = [
+        'content',
+        'user_id',
+    ];
+
+    /**
      * @return BelongsTo
      */
     public function user(): BelongsTo

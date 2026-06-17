@@ -20,11 +20,33 @@ class Comment extends Component
     public bool $showForm = false;
 
     /**
+     * @var string $content
+     */
+    public string $content = '';
+
+    /**
      * @return void
      */
     public function toggle(): void
     {
         $this->showForm = ! $this->showForm;
+    }
+
+    /**
+     * @return void
+     */
+    public function save(): void
+    {
+        $this->validate([
+            'content' => 'required|string|max:255',
+        ]);
+
+        $this->commentable->comments()->create([
+            'content' => $this->content,
+            'user_id' => 1, // ToDo: Replace with the current userId. Example: auth()->id(),
+        ]);
+
+        $this->reset('content', 'showForm');
     }
 
     /**
