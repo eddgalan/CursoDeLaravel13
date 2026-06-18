@@ -20,6 +20,9 @@ trait HasHeart
      */
     public function isHearted(): bool
     {
+        if ($this->relationLoaded('hearts')) {
+            return $this->hearts->isNotEmpty();
+        }
         return $this->hearts()->where('user_id', 1)->exists();  // ToDo: Remove this user_id hardcode
     }
 
