@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'index'])->name('home');
 
 Route::get('questions', [QuestionController::class, 'index'])->name('question.index');
+Route::get('questions/create', [QuestionController::class, 'create'])->name('question.create');
+Route::post('questions', [QuestionController::class, 'store'])->name('question.store');
 Route::get('questions/{question}', [QuestionController::class, 'show'])->name('question.show');
 Route::delete('questions/{question}', [QuestionController::class, 'destroy'])->name('question.destroy');
 
