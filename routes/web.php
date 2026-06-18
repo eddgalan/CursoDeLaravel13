@@ -11,6 +11,8 @@ Route::get('questions', [QuestionController::class, 'index'])->name('question.in
 Route::get('questions/create', [QuestionController::class, 'create'])->name('question.create');
 Route::post('questions', [QuestionController::class, 'store'])->name('question.store');
 Route::get('questions/{question}', [QuestionController::class, 'show'])->name('question.show');
+Route::get('questions/{question}/edit', [QuestionController::class, 'edit'])->name('question.edit');
+Route::put('questions/{question}', [QuestionController::class, 'update'])->name('question.update');
 Route::delete('questions/{question}', [QuestionController::class, 'destroy'])->name('question.destroy');
 
 Route::post('answers/{question}', [AnswerController::class, 'store'])->name('answer.store');

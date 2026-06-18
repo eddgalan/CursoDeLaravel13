@@ -13,7 +13,7 @@
                     | {{ $question->created_at->diffForHumans() }}
                 </p>
                 <div class="flex items-center gap-2">
-                    <a href="#" class="text-xs font-semibold hover:underline">Edit</a>
+                    <a href="{{ route('question.edit', $question) }}" class="text-xs font-semibold hover:underline">Edit</a>
                     <form action="{{ route('question.destroy', $question) }}" method="POST"
                           onsubmit="return confirm('¿Estás seguro de eliminar esta pregunta?');">
                         @csrf

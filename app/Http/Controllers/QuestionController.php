@@ -35,6 +35,10 @@ class QuestionController extends Controller
         return view('questions.create', compact('categories'));
     }
 
+    /**
+     * @param Request $request
+     * @return RedirectResponse
+     */
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
@@ -53,6 +57,42 @@ class QuestionController extends Controller
         return redirect()->route('question.show', $question);
     }
 
+    /**
+     * @param Question $question
+     * @return View
+     */
+    public function edit(Question $question): View
+    {
+        $categories = Category::all();
+        return view('questions.edit', compact('question', 'categories'));
+    }
+
+    /**
+     * @param Request $request
+     * @param Question $question
+     * @return RedirectResponse
+     */
+    public function update(Request $request, Question $question): RedirectResponse
+    {
+        $request->validate([
+            'category_id' => 'required|exists:categories,id',
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+        ]);
+
+        $question->update([
+            'category_id' => $request->category_id,
+            'title' => $request->title,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('question.show', $question);
+    }
+
+    /**
+     * @param Question $question
+     * @return View
+     */
     public function show(Question $question): View
     {
         $userId = 1;        // ToDo: Remove this userId hardcode
@@ -77,6 +117,10 @@ class QuestionController extends Controller
         return view('questions.show', compact('question'));
     }
 
+    /**
+     * @param Question $question
+     * @return RedirectResponse
+     */
     public function destroy(Question $question): RedirectResponse
     {
         $question->delete();
