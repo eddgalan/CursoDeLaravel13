@@ -8,9 +8,24 @@ use Illuminate\Http\RedirectResponse;
 
 class QuestionController extends Controller
 {
+    /**
+     * @return View
+     */
+    public function index(): View
+    {
+        $questions = Question::with([
+            'user',
+            'category',
+        ])->latest()->paginate(10);
+
+        return view('questions.index', [
+            'questions' => $questions,
+        ]);
+    }
+
     public function show(Question $question): View
     {
-        $userId = 1;        //ToDo: Remove this userId hardcode
+        $userId = 1;        // ToDo: Remove this userId hardcode
         $question->load([
             'user',
             'category',
@@ -32,10 +47,6 @@ class QuestionController extends Controller
         return view('questions.show', compact('question'));
     }
 
-    /**
-     * @param Question $question
-     * @return RedirectResponse
-     */
     public function destroy(Question $question): RedirectResponse
     {
         $question->delete();
