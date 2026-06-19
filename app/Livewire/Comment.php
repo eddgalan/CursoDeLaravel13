@@ -43,7 +43,7 @@ class Comment extends Component
 
         $this->commentable->comments()->create([
             'content' => $this->content,
-            'user_id' => 1, // ToDo: Replace with the current userId. Example: auth()->id(),
+            'user_id' =>  auth()->id(),
         ]);
 
         $this->reset('content', 'showForm');

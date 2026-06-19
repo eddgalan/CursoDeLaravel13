@@ -21,7 +21,7 @@ class AnswerController extends Controller
 
         $question->answers()->create([
             'content' => $request->content,
-            'user_id' => 1, //ToDo: Replace this hardcore with the current userId. Example: auth()->id(),
+            'user_id' => auth()->id()
         ]);
 
         return back();

@@ -48,7 +48,7 @@ class QuestionController extends Controller
         ]);
 
         $question = Question::create([
-            'user_id' => 1,     // ToDo: Remove this user_id hardcode
+            'user_id' => auth()->id(),
             'category_id' => $request->category_id,
             'title' => $request->title,
             'description' => $request->description,
@@ -95,7 +95,7 @@ class QuestionController extends Controller
      */
     public function show(Question $question): View
     {
-        $userId = 1;        // ToDo: Remove this userId hardcode
+        $userId = auth()->id();
         $question->load([
             'user',
             'category',

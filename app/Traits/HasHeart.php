@@ -23,7 +23,7 @@ trait HasHeart
         if ($this->relationLoaded('hearts')) {
             return $this->hearts->isNotEmpty();
         }
-        return $this->hearts()->where('user_id', 1)->exists();  // ToDo: Remove this user_id hardcode
+        return $this->hearts()->where('user_id', auth()->id())->exists();
     }
 
     /**
@@ -31,7 +31,7 @@ trait HasHeart
      */
     public function heart(): void
     {
-        $this->hearts()->create(['user_id' => 1]);      // ToDo: Remove this user_id hardcode
+        $this->hearts()->create(['user_id' => auth()->id()]);
     }
 
     /**
@@ -39,6 +39,6 @@ trait HasHeart
      */
     public function unheart(): void
     {
-        $this->hearts()->where('user_id', 1)->delete();      // ToDo: Remove this user_id hardcode
+        $this->hearts()->where('user_id', auth()->id())->delete();
     }
 }
