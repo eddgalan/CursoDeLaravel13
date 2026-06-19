@@ -14,16 +14,21 @@
                 </p>
                 @auth
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('question.edit', $question) }}" class="text-xs font-semibold hover:underline">Edit</a>
-                        <form action="{{ route('question.destroy', $question) }}" method="POST"
-                              onsubmit="return confirm('¿Estás seguro de eliminar esta pregunta?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit"
-                                    class="rounded-md bg-red-600 hover:bg-red-500 px-2 py-1 text-xs font-semibold text-white cursor-pointer">
-                                Eliminar
-                            </button>
-                        </form>
+                        @can('edit', $question)
+                            <a href="{{ route('question.edit', $question) }}" class="text-xs font-semibold hover:underline">Edit</a>
+                        @endcan
+
+                        @can('delete', $question)
+                            <form action="{{ route('question.destroy', $question) }}" method="POST"
+                                  onsubmit="return confirm('¿Estás seguro de eliminar esta pregunta?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="rounded-md bg-red-600 hover:bg-red-500 px-2 py-1 text-xs font-semibold text-white cursor-pointer">
+                                    Eliminar
+                                </button>
+                            </form>
+                        @endcan
                     </div>
                 @endauth
             </div>
